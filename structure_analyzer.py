@@ -1,4 +1,5 @@
-from urllib.parse import urlsplit
+from urllib.parse import urlparse, urlsplit
+import ipaddress
 class Structure:
     def __init__(self,url):
         self.url=url
@@ -21,8 +22,17 @@ class Structure:
             return f"suspecios TLD's such as {','.join(suspicion)}"
         return "no suspicious TLD's found"
     
+    def ip_based_url(self):
+        try:
+            hostname = urlparse(self.url).hostname
+            if not hostname:
+                return False,
+            ipaddress.ip_address(hostname)
+            return True
+        except ValueError:
+            return False
+    
 if __name__ == "__main__":
-    k = Structure('https://google.com')
+    k = Structure('http://192.168.1.1/admin')
     print(k.suspicious_TLD())
-
-            
+    print(k.ip_based_url())
